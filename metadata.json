@@ -1,6 +1,11 @@
 {
   "name": "Seek Optimizer",
   "description": "A simple disk optimization tool visualizing TSP scheduling algorithms.",
+  "authors": [
+    "Atharv Gogia (RA2411003010944)",
+    "Vedant Panchal (RA2411003010934)",
+    "Alveera Singh Sood (RA2411003010927)"
+  ],
   "requestFramePermissions": [],
   "majorCapabilities": []
 }
