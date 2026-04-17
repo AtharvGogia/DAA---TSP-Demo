@@ -1,0 +1,6 @@
+{
+  "name": "Seek Optimizer",
+  "description": "A simple disk optimization tool visualizing TSP scheduling algorithms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
