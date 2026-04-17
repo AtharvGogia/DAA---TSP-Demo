@@ -79,7 +79,7 @@ export default function App() {
 
   return (
     <div 
-      className="h-screen w-full bg-terminal-bg grid grid-rows-[60px_1fr_60px] grid-cols-[1fr_300px] overflow-hidden"
+      className="h-screen w-full bg-terminal-bg grid grid-rows-[60px_1fr_60px] grid-cols-[auto_1fr_300px] overflow-hidden"
       style={{
         backgroundImage: `
           linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px), 
@@ -89,7 +89,7 @@ export default function App() {
       }}
     >
       {/* Header */}
-      <header className="col-span-2 flex items-center justify-between px-6 border-b border-white/5 bg-surface/80 backdrop-blur-md z-30">
+      <header className="col-span-3 flex items-center justify-between px-6 border-b border-white/5 bg-surface/80 backdrop-blur-md z-30">
         <div className="text-[12px] font-mono font-bold text-text-main tracking-[2px] uppercase">
           Seek
         </div>
@@ -100,7 +100,36 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main View: Visualization & Logs */}
+      {/* Sidebar Left: Logs */}
+      <aside 
+        className={`border-r border-white/5 bg-surface/40 backdrop-blur-sm transition-all duration-300 ${logOpen ? 'w-[300px]' : 'w-12'} flex flex-col overflow-hidden z-20 relative`}
+      >
+        <div 
+          className="h-10 border-b border-white/5 flex items-center justify-between px-4 shrink-0 cursor-pointer hover:bg-white/5 transition-colors"
+          onClick={() => setLogOpen(!logOpen)}
+        >
+          {logOpen && <span className="text-[10px] text-text-dim font-mono uppercase tracking-[2px]">Core Logs</span>}
+          <div className="text-[10px] text-text-dim opacity-60 ml-auto">
+            {logOpen ? '«' : '»'}
+          </div>
+        </div>
+        
+        {logOpen && (
+          <div className="flex-1 p-4 font-mono text-[10px] text-text-dim space-y-1 overflow-y-auto selection:bg-white/10 custom-scrollbar">
+            {logs.map((log, i) => (
+              <div key={i} className={i === logs.length - 1 ? "text-text-main" : ""}>{log}</div>
+            ))}
+          </div>
+        )}
+
+        {!logOpen && (
+          <div className="flex-1 flex flex-col items-center py-6 gap-8">
+            <div className="[writing-mode:vertical-lr] rotate-180 text-[10px] text-text-dim/40 font-mono uppercase tracking-[4px]">Logs</div>
+          </div>
+        )}
+      </aside>
+
+      {/* Main View: Visualization */}
       <main className="relative flex flex-col z-10 select-none">
         <div className="flex-1 relative flex items-center justify-center p-8 overflow-hidden">
           <div className="absolute top-8 left-8 p-4 bg-black/60 border border-white/10 rounded-lg space-y-3 z-20 backdrop-blur-md">
@@ -123,24 +152,6 @@ export default function App() {
             animatingIndex={0}
           />
         </div>
-
-        {/* Log Window */}
-        <div className={`transition-all duration-300 ${logOpen ? 'h-[200px]' : 'h-8'} bg-black/60 border-t border-white/5 backdrop-blur-lg px-6 flex flex-col overflow-hidden`}>
-          <div 
-            className="h-8 flex items-center justify-between group cursor-pointer shrink-0"
-            onClick={() => setLogOpen(!logOpen)}
-          >
-            <div className="text-[10px] text-text-dim font-mono uppercase tracking-[2px]">Logs</div>
-            <div className="text-[10px] text-text-dim opacity-40 group-hover:opacity-100 transition-opacity">
-              {logOpen ? '[ Close ]' : '[ Open ]'}
-            </div>
-          </div>
-          <div className="flex-1 py-4 font-mono text-[10px] text-text-dim space-y-1 overflow-y-auto selection:bg-white/10">
-            {logs.map((log, i) => (
-              <div key={i} className={i === logs.length - 1 ? "text-text-main" : ""}>{log}</div>
-            ))}
-          </div>
-        </div>
       </main>
 
       {/* Sidebar Right: Stats & Controls */}
@@ -159,7 +170,7 @@ export default function App() {
       </aside>
 
       {/* Footer */}
-      <footer className="col-span-2 border-t border-white/5 bg-surface z-30 px-6 py-2 flex items-center justify-between">
+      <footer className="col-span-3 border-t border-white/5 bg-surface z-30 px-6 py-2 flex items-center justify-between">
         <div className="text-[10px] text-text-dim font-mono uppercase tracking-[2px]">System Ready</div>
         <div className="flex flex-col items-end gap-0.5 pointer-events-none">
           <div className="text-[9px] text-text-dim/60 font-mono uppercase tracking-widest">Made by</div>

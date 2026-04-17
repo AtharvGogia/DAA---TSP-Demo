@@ -113,12 +113,6 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       >
         {isLoading ? 'Solving...' : 'Solve'}
       </button>
-
-      <button
-        className="w-full px-5 py-3 rounded border border-white/10 text-text-main text-[12px] font-semibold uppercase tracking-wider hover:bg-white/5 transition-colors active:scale-95"
-      >
-        Export
-      </button>
     </div>
   );
 };
